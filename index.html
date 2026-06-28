@@ -76,6 +76,7 @@
                 <li><a class="nav-link" href="#about">About</a></li>
                 <li><a class="nav-link" href="#skills">Skills</a></li>
                 <li><a class="nav-link" href="#portfolio">Work</a></li>
+                <li><a class="nav-link" href="#orderflow">OrderFlow</a></li>
                 <li><a class="nav-link" href="#timeline">Journey</a></li>
                 <li><a class="nav-link" href="#certifications">Certs</a></li>
                 <li><a class="nav-link" href="#contact">Contact</a></li>
@@ -398,6 +399,107 @@
                         </a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OrderFlow — Featured Project -->
+    <section id="orderflow" class="section section-reveal section-alt">
+        <div class="container">
+            <span class="section-eyebrow">Featured Project</span>
+            <h2 class="section-title">OrderFlow — commission-free ordering for restaurants</h2>
+            <p class="section-subtitle">A multi-tenant SaaS I designed and built end to end — one order, every surface.</p>
+
+            <div class="orderflow-intro">
+                <div class="orderflow-lead">
+                    <p class="about-lead">
+                        OrderFlow is a multi-tenant, commission-free online ordering platform for restaurants.
+                        I built it as a full suite of apps that follow a single order through its whole life —
+                        from the customer placing it, to the manager watching the board, to the kitchen
+                        preparing it, to a driver delivering it — on both web and mobile.
+                    </p>
+                    <p>
+                        I owned it end to end: the architecture, the database, the full stack, the security model,
+                        and the delivery process. A restaurant owner can sign up, configure their menu, print a
+                        QR code, and start taking orders the same day — no developer, no hardware, no contract.
+                        One shared <strong>Supabase</strong> backend serves five apps: Landing &amp; Signup, the
+                        Manager app, the Customer app, the kitchen Expediter board, and the Driver &amp; Dispatch app.
+                    </p>
+                    <p>
+                        The part I'm most proud of is the foundation. Tenant isolation isn't enforced by app code —
+                        it's enforced by the database itself, with <strong>Row-Level Security</strong> on every
+                        table scoped by role and <code>restaurant_id</code>. I threat-modeled the platform with
+                        <strong>STRIDE</strong> and locked the security boundary down with a pgTAP test suite that
+                        proves zero cross-tenant leakage in CI. Order lifecycle, monotonic order numbers, and the
+                        audit trail are all DB-enforced too — the apps can't put the system into an illegal state.
+                    </p>
+                </div>
+                <aside class="orderflow-stack card">
+                    <h3>How it's built</h3>
+                    <ul class="orderflow-stack-list">
+                        <li><i class="fas fa-layer-group"></i> Monorepo with shared packages — five apps, one shared core</li>
+                        <li><i class="fas fa-code"></i> React + TypeScript + Vite &amp; Tailwind on the web</li>
+                        <li><i class="fas fa-mobile-screen"></i> React Native + Expo on mobile</li>
+                        <li><i class="fas fa-database"></i> Supabase — Postgres, Auth, Realtime, Edge Functions</li>
+                        <li><i class="fas fa-shield-halved"></i> Row-Level Security + STRIDE threat model + pgTAP suite</li>
+                        <li><i class="fas fa-code-branch"></i> CI/CD with staging &amp; production migration gates</li>
+                    </ul>
+                    <div class="badge-row small">
+                        <span class="tech-badge primary">Multi-tenant SaaS</span>
+                        <span class="tech-badge">React</span>
+                        <span class="tech-badge">TypeScript</span>
+                        <span class="tech-badge">React Native / Expo</span>
+                        <span class="tech-badge">Supabase</span>
+                        <span class="tech-badge">Postgres / RLS</span>
+                        <span class="tech-badge">Realtime</span>
+                        <span class="tech-badge">Tailwind</span>
+                        <span class="tech-badge">pgTAP</span>
+                        <span class="tech-badge">CI/CD</span>
+                    </div>
+                </aside>
+            </div>
+
+            <ul class="orderflow-highlights">
+                <li><i class="fas fa-building-shield"></i> Multi-tenant isolation enforced by RLS, not app code</li>
+                <li><i class="fas fa-bolt"></i> Real-time order boards over Supabase Realtime</li>
+                <li><i class="fas fa-users-gear"></i> Role-based access — admin, manager, expediter, driver</li>
+                <li><i class="fas fa-qrcode"></i> QR-code ordering for anonymous diners</li>
+                <li><i class="fas fa-rocket"></i> Self-serve signup, onboarding, and provisioning</li>
+                <li><i class="fas fa-truck-fast"></i> Delivery dispatch with driver assignment &amp; cash-on-delivery</li>
+            </ul>
+
+            <p class="orderflow-pipeline-label">One order, six surfaces — left to right:</p>
+            <div class="orderflow-gallery">
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">1 · Landing</span>
+                    <img src="images/orderflow/1-landing.png" alt="OrderFlow marketing landing page with self-serve signup" loading="lazy" width="2880" height="1800">
+                    <figcaption>The marketing site and self-serve signup — a stranger becomes an order-taking restaurant.</figcaption>
+                </figure>
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">2 · Customer</span>
+                    <img src="images/orderflow/2-customer-menu.png" alt="OrderFlow branded customer ordering menu on the web" loading="lazy" width="2880" height="1800">
+                    <figcaption>The diner's branded menu — categories, order types, and add-to-cart, opened from a QR code.</figcaption>
+                </figure>
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">3 · Manager</span>
+                    <img src="images/orderflow/3-manager-orders.png" alt="OrderFlow manager dashboard live order board" loading="lazy" width="2880" height="1800">
+                    <figcaption>The manager dashboard — a live order board across every status, with search and filters.</figcaption>
+                </figure>
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">4 · Kitchen</span>
+                    <img src="images/orderflow/4-expediter-board.png" alt="OrderFlow kitchen expediter Kanban board" loading="lazy" width="2880" height="1800">
+                    <figcaption>The kitchen expediter board — a real-time kanban: Pending → Preparing → Ready → Handled.</figcaption>
+                </figure>
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">5 · Dispatch</span>
+                    <img src="images/orderflow/5-dispatch.png" alt="OrderFlow delivery dispatch queue and driver assignment" loading="lazy" width="2880" height="1800">
+                    <figcaption>Delivery dispatch — the ready-for-dispatch queue, assign-to-driver, and the on-shift roster.</figcaption>
+                </figure>
+                <figure class="orderflow-shot">
+                    <span class="orderflow-step">6 · Driver</span>
+                    <img src="images/orderflow/6-driver-runs.png" alt="OrderFlow driver app active delivery run" loading="lazy" width="2880" height="1800">
+                    <figcaption>The driver app — an active run with the address, cash collection, and the "Delivered" hand-off.</figcaption>
+                </figure>
             </div>
         </div>
     </section>
