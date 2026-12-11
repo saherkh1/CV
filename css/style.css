@@ -764,20 +764,95 @@ img { max-width: 100%; display: block; }
 .testimonial-card .btn { margin-top: 1.1rem; }
 
 /* ---------- Contact ---------- */
-.contact-wrap { max-width: 720px; margin: 0 auto; }
-.responsive-iframe-container {
-  position: relative;
-  height: 0;
-  padding-bottom: 125%;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+.contact-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
   background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
-.responsive-iframe-container iframe {
+.contact-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+/* ---------- Contact form ---------- */
+.contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.form-row { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-row label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.form-row .req { color: var(--accent); }
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-row textarea { resize: vertical; min-height: 130px; }
+.form-row input:focus-visible,
+.form-row textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.form-row [aria-invalid="true"] { border-color: #dc2626; }
+.field-error { margin: 0; font-size: 0.85rem; color: #dc2626; }
+[data-theme="dark"] .form-row [aria-invalid="true"] { border-color: #f87171; }
+[data-theme="dark"] .field-error { color: #f87171; }
+.contact-form .btn { align-self: flex-start; }
+.contact-form .btn:disabled { opacity: 0.65; cursor: progress; transform: none; }
+.form-status { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+.form-status:empty { display: none; }
+.form-status.is-success { color: #15803d; font-weight: 600; }
+.form-status.is-error { color: #dc2626; font-weight: 600; }
+[data-theme="dark"] .form-status.is-success { color: #4ade80; }
+[data-theme="dark"] .form-status.is-error { color: #f87171; }
+/* Honeypot: off-screen, not display:none, so naive bots still fill it */
+.hp-field {
   position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
+  left: -10000px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- "Request a copy" popup ---------- */
+.contact-dialog {
+  margin: auto; /* the global reset zeroes margins, which un-centers <dialog> */
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+}
+.contact-dialog::backdrop { background: rgba(7, 11, 24, 0.65); backdrop-filter: blur(3px); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
+.dialog-head h2 { font-size: 1.3rem; font-weight: 700; margin: 0; }
+.dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.dialog-close:hover { color: var(--accent); border-color: var(--accent); }
+.dialog-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dialog-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 480px) {
+  .contact-wrap { padding: 1.4rem; }
+  .contact-dialog { padding: 1.25rem; }
 }
 
 /* ---------- Back to top ---------- */
