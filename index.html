@@ -736,7 +736,7 @@
                     <h3>AWS Certified Developer — Associate</h3>
                     <p>Amazon Web Services. Validates hands-on experience building and maintaining apps on AWS.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="AWS Certified Developer — Associate certificate">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
                 <div class="card cert-card">
@@ -744,7 +744,7 @@
                     <h3>Full-Stack Developer Certification</h3>
                     <p>Full-stack web development — front end, back end, and deployment.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Full-Stack Developer certificate">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
                 <div class="card cert-card">
@@ -752,7 +752,7 @@
                     <h3>Bachelor's Degree — Software Engineering</h3>
                     <p>Bachelor of Science in Software Engineering.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Bachelor&#x27;s degree">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
                 <div class="card cert-card">
@@ -760,7 +760,7 @@
                     <h3>Hackathon — 1st Place</h3>
                     <p>First place at a hackathon for an innovative team-built solution.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Hackathon 1st place certificate">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
                 <div class="card cert-card">
@@ -768,7 +768,7 @@
                     <h3>Hasoub Labs Accelerator — 3rd Cohort</h3>
                     <p>Certificate of completion for the Hasoub Labs 2026 Accelerator Program, 3rd Cohort.</p>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Hasoub Labs Accelerator certificate">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
             </div>
@@ -790,7 +790,7 @@
                         <span>August 2023</span>
                     </div>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Recommendation letter 1 (August 2023)">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
                 <div class="card testimonial-card">
@@ -801,7 +801,7 @@
                         <span>August 2023</span>
                     </div>
                     <button type="button" class="btn btn-primary btn-sm" data-contact-request="Recommendation letter 2 (August 2023)">
-                        <i class="fas fa-envelope"></i> Request a copy
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contact Saher for more information
                     </button>
                 </div>
             </div>
@@ -822,10 +822,10 @@
         </div>
     </section>
 
-    <!-- Request-a-copy popup (same form, opened from the certificate / recommendation cards) -->
+    <!-- "Contact Saher" popup (same form, opened from the certificate / recommendation cards) -->
     <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactDialogTitle">
         <div class="dialog-head">
-            <h2 id="contactDialogTitle">Request a copy</h2>
+            <h2 id="contactDialogTitle">Contact Saher</h2>
             <button type="button" class="dialog-close" data-dialog-close aria-label="Close dialog"><i class="fas fa-xmark" aria-hidden="true"></i></button>
         </div>
         <p class="dialog-sub" id="contactDialogSub"></p>
@@ -844,6 +844,11 @@
                 <label for="__UID__-email">Email <span class="req" aria-hidden="true">*</span></label>
                 <input id="__UID__-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="__UID__-email-err">
                 <p class="field-error" id="__UID__-email-err" hidden></p>
+            </div>
+            <div class="form-row">
+                <label for="__UID__-phone">Phone <span class="optional">(optional)</span></label>
+                <input id="__UID__-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="__UID__-phone-err">
+                <p class="field-error" id="__UID__-phone-err" hidden></p>
             </div>
             <div class="form-row">
                 <label for="__UID__-message">Message <span class="req" aria-hidden="true">*</span></label>

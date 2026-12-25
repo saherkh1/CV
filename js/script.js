@@ -251,8 +251,8 @@
 
   // ---------- Contact form (posts to the existing Google Form) ----------
   // The form ID and entry IDs are public identifiers (they were already in the old
-  // embed URL), not secrets. The Google Form has no Email field, so the visitor's
-  // address is appended to the message body.
+  // embed URL), not secrets. The Google Form has no Email or Phone field, so
+  // both are appended to the message body.
   const CONTACT_FORM = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSc49E1Q9X5Q1V6LjjVBBvUKpUtrctjGIMC_g3E5jtEEWKSxAQ/formResponse',
     entries: { name: 'entry.2005620554', subject: 'entry.1166974658', message: 'entry.839337160' },
@@ -262,6 +262,7 @@
     nameRequired: 'Please enter your name.',
     emailRequired: 'Please enter your email address.',
     emailInvalid: 'Please enter a valid email address.',
+    phoneInvalid: 'Please enter a valid phone number, or leave it empty.',
     messageRequired: 'Please write a message.',
     messageShort: 'Your message is a bit short — please add a few more words (at least 10 characters).',
     sending: 'Sending…',
@@ -272,6 +273,8 @@
   };
   const MIN_MESSAGE_LENGTH = 10;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_PATTERN = /^\+?[\d\s().-]{7,30}$/;
+  const FIELDS = ['name', 'email', 'phone', 'message'];
 
   const formTemplate = document.getElementById('contactFormTemplate');
   let formCounter = 0;
@@ -281,6 +284,7 @@
     if (!values.name) errors.name = FORM_TEXT.nameRequired;
     if (!values.email) errors.email = FORM_TEXT.emailRequired;
     else if (!EMAIL_PATTERN.test(values.email)) errors.email = FORM_TEXT.emailInvalid;
+    if (values.phone && !PHONE_PATTERN.test(values.phone)) errors.phone = FORM_TEXT.phoneInvalid;
     if (!values.message) errors.message = FORM_TEXT.messageRequired;
     else if (values.message.length < MIN_MESSAGE_LENGTH) errors.message = FORM_TEXT.messageShort;
     return errors;
@@ -304,7 +308,8 @@
     const body = new URLSearchParams();
     body.set(CONTACT_FORM.entries.name, values.name);
     body.set(CONTACT_FORM.entries.subject, subject);
-    body.set(CONTACT_FORM.entries.message, values.message + '\n\n— Reply to: ' + values.email);
+    body.set(CONTACT_FORM.entries.message, values.message + '\n\n— Reply to: ' + values.email +
+      (values.phone ? '\n— Phone: ' + values.phone : ''));
     // no-cors: Google Forms sends no CORS headers, so the response is opaque.
     // A resolved fetch means the request was sent; a network failure rejects.
     return fetch(CONTACT_FORM.action, { method: 'POST', mode: 'no-cors', body });
@@ -320,7 +325,7 @@
     if (initialMessage) form.elements.message.value = initialMessage;
     let sending = false;
 
-    ['name', 'email', 'message'].forEach((field) => {
+    FIELDS.forEach((field) => {
       form.elements[field].addEventListener('input', () => setFieldError(form, field, ''));
     });
 
@@ -330,11 +335,12 @@
       const values = {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
+        phone: form.elements.phone.value.trim(),
         message: form.elements.message.value.trim()
       };
       const errors = validateContact(values);
-      ['name', 'email', 'message'].forEach((field) => setFieldError(form, field, errors[field]));
-      const firstInvalid = ['name', 'email', 'message'].find((field) => errors[field]);
+      FIELDS.forEach((field) => setFieldError(form, field, errors[field]));
+      const firstInvalid = FIELDS.find((field) => errors[field]);
       if (firstInvalid) {
         setStatus(form, 'error', FORM_TEXT.fixErrors);
         form.elements[firstInvalid].focus();
@@ -368,7 +374,7 @@
 
   mountContactForm(document.querySelector('[data-form-mount="contact"]'), () => 'Website contact');
 
-  // "Request a copy" popup, opened from the certificate / recommendation cards
+  // "Contact Saher" popup, opened from the certificate / recommendation cards
   const contactDialog = document.getElementById('contactDialog');
   if (contactDialog) {
     const dialogMount = contactDialog.querySelector('[data-form-mount="dialog"]');
@@ -378,10 +384,10 @@
     document.querySelectorAll('[data-contact-request]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.dataset.contactRequest;
-        currentSubject = 'Request: ' + item;
-        dialogSub.textContent = 'Leave your details and I will send you: ' + item + '.';
+        currentSubject = 'More information: ' + item;
+        dialogSub.textContent = 'Leave your details and I will get back to you about: ' + item + '.';
         mountContactForm(dialogMount, () => currentSubject,
-          'Hi Saher, could you please send me a copy of: ' + item + '.');
+          'Hi Saher, I would like more information about: ' + item + '.');
         contactDialog.showModal();
         contactDialog.querySelector('input[name="name"]').focus();
       });
