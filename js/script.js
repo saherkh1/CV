@@ -177,8 +177,29 @@
     revealEls.forEach((el) => el.classList.add('revealed'));
   }
 
+  // ---------- "Programming with AI" animation ----------
+  // Plays once when it scrolls into view, then stays finished; Replay runs it again.
+  const aiDemo = document.getElementById('aiDemo');
+  if (aiDemo && !reduceMotion && 'IntersectionObserver' in window) {
+    const replay = document.getElementById('aiReplay');
+    const play = () => {
+      aiDemo.classList.remove('is-playing');
+      void aiDemo.offsetWidth; // restart the CSS animations
+      aiDemo.classList.add('is-playing');
+    };
+    replay.hidden = false;
+    replay.addEventListener('click', play);
+    const demoIo = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        demoIo.disconnect();
+        play();
+      }
+    }, { threshold: 0.5 });
+    demoIo.observe(aiDemo);
+  }
+
   // ---------- Scrollspy (active nav highlight) ----------
-  const sectionIds = ['home', 'about', 'services', 'skills', 'portfolio', 'timeline', 'certifications', 'testimonials', 'contact'];
+  const sectionIds = ['home', 'about', 'services', 'skills', 'portfolio', 'ai', 'timeline', 'certifications', 'testimonials', 'contact'];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
