@@ -515,22 +515,31 @@
             <div class="ai-intro">
                 <div class="ai-text">
                     <p>
-                        I use AI coding agents, mostly <strong>Claude Code</strong>, in my everyday programming.
-                        I describe what I need, the agent writes code and tests, and I decide what gets merged.
+                        I work with AI coding agents every day, mainly <strong>Claude Code</strong> and
+                        <strong>Codex</strong>. I describe the task and set the limits, the agents write code
+                        and tests, and one often reviews the other's work. I decide what gets merged.
                     </p>
                     <p>
                         It has let me work on larger apps than I could manage alone. I am still learning what
                         to hand over and what to do myself.
                     </p>
+                    <div class="badge-row small">
+                        <span class="tech-badge">Parallel agents</span>
+                        <span class="tech-badge">AI code review</span>
+                        <span class="tech-badge">Automated tests</span>
+                        <span class="tech-badge">Guardrails</span>
+                        <span class="tech-badge">Custom skills &amp; hooks</span>
+                        <span class="tech-badge">MCP</span>
+                    </div>
                 </div>
 
                 <!-- Decorative: plays once when scrolled into view (js/script.js); the static state is the finished one -->
                 <div class="ai-demo" id="aiDemo">
-                    <div class="ai-window" role="img" aria-label="Animation of my workflow: I describe a task, an AI agent writes the code, the tests pass, and I review and merge it.">
+                    <div class="ai-window" role="img" aria-label="Animation of my workflow: I describe a task, Claude Code writes the code, the tests pass, Codex reviews the change, and I review and merge it.">
                         <div class="ai-bar"><span></span><span></span><span></span></div>
                         <div class="ai-body">
                             <p class="ai-row ai-prompt" style="--d:0.3s"><i class="fas fa-user"></i><span class="ai-typed">Add a booking reminder</span></p>
-                            <p class="ai-row" style="--d:2s"><i class="fas fa-robot"></i><span>Writing the code…</span></p>
+                            <p class="ai-row" style="--d:2s"><i class="fas fa-robot"></i><span>Claude Code writes the code</span></p>
                             <div class="ai-code">
                                 <span style="--w:62%;--d:2.5s"></span>
                                 <span style="--w:84%;--d:2.9s"></span>
@@ -538,11 +547,25 @@
                                 <span style="--w:71%;--d:3.7s"></span>
                             </div>
                             <p class="ai-row ai-ok" style="--d:4.5s"><i class="fas fa-circle-check"></i><span>Tests pass</span></p>
-                            <p class="ai-row ai-ok" style="--d:5.4s"><i class="fas fa-code-merge"></i><span>Reviewed and merged by me</span></p>
+                            <p class="ai-row ai-ok" style="--d:5.3s"><i class="fas fa-magnifying-glass"></i><span>Codex reviews the change</span></p>
+                            <p class="ai-row ai-ok" style="--d:6.2s"><i class="fas fa-code-merge"></i><span>Reviewed and merged by me</span></p>
                         </div>
                     </div>
                     <button type="button" class="ai-replay" id="aiReplay" hidden><i class="fas fa-rotate-right" aria-hidden="true"></i> Replay</button>
                 </div>
+            </div>
+
+            <div class="card ai-servers">
+                <div class="ai-net" aria-hidden="true">
+                    <i class="fas fa-laptop-code"></i>
+                    <span class="ai-link"></span>
+                    <span class="ai-rack"><i class="fas fa-server"></i><i class="fas fa-server"></i><i class="fas fa-server"></i></span>
+                </div>
+                <div>
+                    <h3>Behind it: more than one server</h3>
+                    <p>My agents run side by side on several Linux servers, joined by a private network. I follow them from my laptop or my phone.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-contact-request="Multi-server AI setup">Ask me how it works</button>
             </div>
 
             <h3 class="ai-apps-title">Some of what I am building this way</h3>
