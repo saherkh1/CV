@@ -199,7 +199,7 @@
   }
 
   // ---------- Scrollspy (active nav highlight) ----------
-  const sectionIds = ['home', 'about', 'services', 'skills', 'portfolio', 'ai', 'timeline', 'certifications', 'testimonials', 'contact'];
+  const sectionIds = ['home', 'about', 'services', 'skills', 'portfolio', 'photoflow', 'ai', 'timeline', 'certifications', 'testimonials', 'contact'];
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 

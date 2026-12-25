@@ -449,6 +449,9 @@ img { max-width: 100%; display: block; }
 }
 .badge-row.small .tech-badge { font-size: 0.78rem; padding: 0.28rem 0.65rem; }
 
+.skills-also strong { color: var(--text); }
+.skills-also { margin: 1.6rem 0 0; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+
 /* ---------- Portfolio ---------- */
 .portfolio-filters {
   display: flex;
@@ -520,6 +523,7 @@ img { max-width: 100%; display: block; }
   color: #5a3a00;
   background: linear-gradient(135deg, #fcd34d, #fbbf24);
 }
+.portfolio-item { display: grid; } /* every tile in a row is as tall as the tallest one */
 .portfolio-item.hidden { display: none; }
 
 /* ---------- Timeline (futuristic, expandable) ---------- */
@@ -910,19 +914,19 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .site-footer p { color: var(--text-muted); font-size: 0.88rem; }
 
-/* ---------- OrderFlow (featured project) ---------- */
+/* ---------- Featured project ---------- */
 .section-alt { background: var(--surface-2); }
 
-.orderflow-intro {
+.featured-intro {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 2.5rem;
   align-items: start;
   margin-top: 0.5rem;
 }
-.orderflow-lead p { color: var(--text-muted); margin-bottom: 1rem; }
-.orderflow-lead strong { color: var(--text); }
-.orderflow-lead code {
+.featured-lead p { color: var(--text-muted); margin-bottom: 1rem; }
+.featured-lead strong { color: var(--text); }
+.featured-lead code {
   font-family: var(--font-mono, monospace);
   font-size: 0.86em;
   padding: 0.1rem 0.35rem;
@@ -930,16 +934,16 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--accent);
   background: var(--accent-soft);
 }
-.orderflow-stack { padding: 1.6rem; }
-.orderflow-stack h3 {
+.featured-stack { padding: 1.6rem; }
+.featured-stack h3 {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
-.orderflow-stack-list { list-style: none; margin: 0 0 1.2rem; padding: 0; }
-.orderflow-stack-list li {
+.featured-stack-list { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.featured-stack-list li {
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
@@ -948,8 +952,8 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
 }
-.orderflow-stack-list li:last-child { border-bottom: none; }
-.orderflow-stack-list i {
+.featured-stack-list li:last-child { border-bottom: none; }
+.featured-stack-list i {
   flex: none;
   margin-top: 0.15rem;
   width: 18px;
@@ -957,7 +961,7 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--accent);
 }
 
-.orderflow-highlights {
+.featured-highlights {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -965,14 +969,14 @@ body:has(dialog[open]) { overflow: hidden; }
   margin: 2.5rem 0 0;
   padding: 0;
 }
-.orderflow-highlights li {
+.featured-highlights li {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   font-size: 0.94rem;
   color: var(--text-muted);
 }
-.orderflow-highlights i {
+.featured-highlights i {
   flex: none;
   width: 34px; height: 34px;
   display: inline-flex;
@@ -983,17 +987,17 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: 9px;
 }
 
-.orderflow-pipeline-label {
+.featured-label {
   margin: 2.6rem 0 1.2rem;
   font-weight: 600;
   color: var(--text);
 }
-.orderflow-gallery {
+.featured-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.5rem;
 }
-.orderflow-shot {
+.featured-shot {
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -1004,12 +1008,12 @@ body:has(dialog[open]) { overflow: hidden; }
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.orderflow-shot:hover {
+.featured-shot:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-lg);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
-.orderflow-step {
+.featured-step {
   align-self: flex-start;
   margin: 0.9rem 0.9rem 0;
   padding: 0.28rem 0.7rem;
@@ -1021,7 +1025,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--accent-soft);
   border-radius: 999px;
 }
-.orderflow-shot img {
+.featured-shot img {
   display: block;
   width: 100%;
   height: auto;
@@ -1029,7 +1033,7 @@ body:has(dialog[open]) { overflow: hidden; }
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
-.orderflow-shot figcaption {
+.featured-shot figcaption {
   padding: 0.9rem 1rem 1.1rem;
   font-size: 0.88rem;
   color: var(--text-muted);
@@ -1093,11 +1097,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .ai-steps p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 @media (max-width: 1000px) { .ai-steps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .ai-steps { grid-template-columns: 1fr; gap: 1.3rem; } }
+.ai-servers + .ai-servers { margin-top: 1rem; }
 .ai-servers { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.5rem; padding: 1.4rem 1.6rem; }
 .ai-servers h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
 .ai-servers p { color: var(--text-muted); font-size: 0.95rem; margin: 0; }
 .ai-servers .btn { margin-left: auto; flex-shrink: 0; }
-.ai-net { display: flex; align-items: center; gap: 0.7rem; flex-shrink: 0; font-size: 1.5rem; color: var(--accent); }
+.ai-net { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 120px; flex-shrink: 0; font-size: 1.5rem; color: var(--accent); }
 .ai-rack { display: grid; gap: 0.35rem; font-size: 1rem; }
 .ai-link { width: 44px; height: 2px; background: linear-gradient(90deg, var(--accent) 50%, transparent 50%) 0 0 / 11px 2px; animation: aiLink 0.9s linear infinite; }
 @keyframes aiLink { to { background-position: 11px 0; } }
@@ -1139,7 +1144,7 @@ body:has(dialog[open]) { overflow: hidden; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .orderflow-intro { grid-template-columns: 1fr; gap: 1.8rem; }
+  .featured-intro { grid-template-columns: 1fr; gap: 1.8rem; }
 }
 @media (min-width: 761px) and (max-width: 900px) {
   .navbar-brand { white-space: nowrap; }
